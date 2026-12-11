@@ -1,0 +1,26 @@
+{% extends 'base.html '%}
+{% load static %}
+
+{% block fichier_css %} 
+    
+{% endblock %}
+
+
+
+
+{% block content %}
+   
+    
+    {% include 'appchat/partial/contenu_mes_conversation.html'%}
+
+    
+    
+
+{% endblock %}
+
+
+
+{% block fichier_js %} 
+    <script src="{% static 'profil/js/profil.js'%}"></script> 
+    <!-- <script src="{% static 'appchat/js/gerer_conversation.js'%}"></script> -->
+{% endblock %}

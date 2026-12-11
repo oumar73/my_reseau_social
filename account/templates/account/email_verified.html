@@ -1,0 +1,7 @@
+{% extends 'account/auth_base.html' %}
+{% block title %}E-mail vérifié | Vibes{% endblock %}
+{% block content %}
+<h1>Adresse vérifiée</h1>
+<p>Votre compte est maintenant actif. Bienvenue dans Vibes.</p>
+<a class="auth_link_button" href="{% url 'publication:publication' %}">Accéder à Vibes</a>
+{% endblock %}

@@ -1,0 +1,69 @@
+
+
+
+
+ <!-- la section de mes informations -->
+    <section class="mes_infos">
+        <div class="div_1_mon_img_profil">
+            <div class="div_2_mon_img_profil">
+                {% if profil.photo_profil %}
+                    <img src="{{profil.photo_profil.url}}" alt="photo de profil" class="mon_img_profil" >
+                {% else %}
+                    <img src="../../../static/image/vibe.png" alt="">
+                {% endif %}
+            </div>
+        </div>
+        <h3 class="mon_nom_utilisateur"> {{profil.nom_affichage}} </h3>
+        <p class="ma_biographie"> {{profil.biographie}} </p>
+        <div class="ma_vile_datenaissance">
+            <span class="ma_ville"> 🗺️ {{profil.ville}} </span>
+            <span class="ma_datenaissance"> 📅 {{profil.date_de_naissance}} </span>
+        </div>
+        <div class="nbr_abonner_abonnement">
+            {% if profil_connecte == profil %}
+                <span class="nbr_abonner"><a href="{% url 'profil:liste_mes_abonnes' %}">👤 {{nb_abonner}} Abonnés </a></span>
+                    .
+                <span class="nbr_abonnement"><a href="{% url 'profil:liste_mes_abonnements' %}">👥 {{nb_abonnement}} Abonnement</a></span>
+            {% else %}
+                <span class="nbr_abonner">👤 {{nb_abonner}} Abonnés</span>
+                    .
+                <span class="nbr_abonnement">👥 {{nb_abonnement}} Abonnement</span>
+            {% endif %}
+        </div>
+       
+        {% if est_mon_profil %}
+            <div class="btn_ajouter_publication_story">
+                <a href="{% url 'publication:ajouter_publication'%}" class="btn_ajouter_publication">📷 Ajouter une publication</a>
+                <a href="" class="btn_ajouter_story">➕ Ajouter une story</a>
+            </div>
+            <a href="{% url 'profil:modifer_mon_profil' %}" class="btn_modifier_mon_profif">Modifier mon profil</a>
+        {% else %}
+            <div class="btn_sabonner_message">
+                <a href="#" class="btn_abonnement" data-id="{{profil.id}}">
+                    {% if est_abonne %} 
+                        Se désabonner
+                    {% else %}
+                        S'abonner
+                    {% endif %}
+                </a>
+                <a href="{% url 'appchat:creer_conversation' profil.id %}" class="">Message</a>
+            </div>
+        {% endif %}
+        </section>
+        <!-- la section pour mes publications -->
+        <section class="section_mes_publication">
+        <hr>
+        <div class="titre_mes_publication">
+            <h3>Mes publications </h3>
+        </div>
+        <hr>
+        <div class="mes_publication">
+            {% for publication in publications %}
+            
+                {% include 'publication/carte_publication.html' %}
+                
+            {% endfor %}
+        
+        </div>
+       
+    </section>

@@ -1,0 +1,378 @@
+.conversation{
+    color: red;
+    background: hsl(230, 71%, 8%);
+    border: 1px solid hsl(235, 51%, 21%);
+    width: 90%;
+    margin: auto;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.conversation a{
+    text-decoration: none;
+    /* border: 1px solid yellow; */
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 10px;
+}
+.conversation a img{
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+.conversation_nom_dernier_message{
+    /* border: 1px solid blue; */
+    display: flex;
+    flex-direction: column;
+    margin-left:10px;
+    gap: 10px;
+    width: 80%;
+}
+.conversation_nom_dernier_message h3{
+    margin: 0;
+    color: hsl(0, 3%, 85%);
+}
+.conversation_nom_dernier_message p{
+    margin: 0;
+    color: rgb(170, 167, 167);
+}
+.dernier_conversation_message{
+    /* border: 1px solid red; */
+    width: 80%;
+    white-space: nowrap; /* empêche le texte de se retourner a la ligne */
+    overflow: hidden; /* cache ce qui dépasse */
+    text-overflow: ellipsis;
+    /* ajoute les trois points de suspensions (...) automatiquement */
+}
+.conversation_heure_nb_non_lu{
+    /* border: 1px solid red; */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    height: 100%;
+    position: absolute;
+    right: 10px;
+}
+.heure_dernier_message{
+    color:rgb(170, 167, 167) ;
+}
+.nb_message_non_lu{
+    /* border: 1px solid red; */
+    padding: 5px;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: hsl(221, 83%, 53%);
+    color: white;
+}
+/* le menu de chaque conversation */
+.menu_mes_conversations{
+    position: absolute;
+    border: 1px ;
+    background: hsl(230, 71%, 8%);
+    box-shadow: 0 0 3px white;
+    border-radius:10px ;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: fit-content;
+    padding:20px;
+}
+.menu_mes_conversations a{
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    border: 1px solid hsl(225, 90%, 25%);
+    background: hsl(230, 71%, 11%);
+    color:hsl(0, 3%, 85%) ;
+    border-radius: 10px;
+    height: 30px;
+}
+.div_conversation_btn_oui_supprimer_ou_non{
+    position: absolute;
+    width: fit-content;
+    /* border: 1px solid red; */
+    background: hsl(230, 71%, 8%);
+    box-shadow: 0 0 3px white;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+.conversation_btn_oui_supprimer,.conversation_btn_non_supprimer{
+    text-decoration: none;
+    /* border: 1px solid blue; */
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 3px white;
+    text-align: center;
+}
+.conversation_btn_oui_supprimer{
+    background: rgb(170, 71, 71);
+    color: white;
+}
+.conversation_btn_non_supprimer{
+    color: hsl(0, 3%, 85%);
+}
+/* -------------------------------- */
+/* ------------------------------ */
+/* l'entête de la page des messages */
+
+.en_tete_page_des_message{
+    /* border: 1px solid red; */
+    height: 90%;
+    width: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* 1--------------partie gauche */
+.en_tete_page_des_message_gauche{
+    /* border: 1px solid blue; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.en_tete_page_des_message_gauche a{
+    /* border: 1px solid red; */
+    color: white;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20px;
+    height: 50px;
+    font-size: 1.4rem;
+}
+.en_tete_page_des_message_img_nom_etat{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* border: 1px solid yellow; */
+}
+.en_tete_page_des_message_img_lien_profil{
+    margin-left: 10px;
+    margin-right: 10px;
+}
+.en_tete_page_des_message_img_nom_etat img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+/* .en_tete_page_des_message_nom_etat{
+    border: 1px solid red;
+
+} */
+.en_tete_page_des_message_img_nom_etat h3,.en_tete_page_des_message_img_nom_etat p{
+    margin: 0;
+}
+.en_tete_page_des_message_img_nom_etat h3{
+    color:hsl(0, 3%, 85%) ;
+}
+.en_tete_page_des_message_img_nom_etat p{
+    color: hsl(0, 0%, 55%);
+}
+/* 2----------------partie droite */
+.en_tete_page_des_message_droite{
+    /* border: 1px solid; */
+    display: flex;
+    gap: 10px;
+}
+.en_tete_page_des_message_droite_btn_appel_audio,
+.en_tete_page_des_message_droite_btn_appel_video,
+.en_tete_page_des_message_droite_btn_trois_points{
+    /* border: 1px solid red; */
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 1.5rem;
+    height: 40px;
+    width: 40px;
+    padding: 0;
+}
+.en_tete_page_des_message_droite_btn_trois_points{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    
+}
+.en_tete_page_des_message_droite_btn_trois_points span{
+    height: 5px;
+    width: 5px;
+    border-radius: 50%;
+    background: white;
+}
+/* ------------------------ */
+/* ------------------------ */
+/* la section des messages */
+.section_des_messages{
+    /* border: 1px solid red; */
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    padding: 10px 20px;
+    
+    /* padding-bottom: 30px; */
+}
+.div_message{
+    /* border: 1px solid red; */
+    width: fit-content;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px !important;
+    border-radius: 10px;
+}
+.div_message p{
+    margin: 0;
+}
+.div_message .photo_profil_message img{
+    /* border: 1px solid red; */
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+}
+.contenu_message_plus_heure{
+    /* border: 1px solid blue; */
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 15px;
+    /* gap: 5px; */
+}
+
+/* message envoyer */
+.div_message_envoyer_photo_profil{
+    display: flex;
+    justify-content: flex-end;
+}
+.div_message_envoyer{
+    margin-right: 10px;
+    align-self: flex-end;
+}
+
+.contenu_message_envoyer_plus_heure{
+    background: hsl(252, 48%, 38%);
+    border: 1px solid hsl(235, 51%, 21%);
+    color: hsl(0, 3%, 85%);
+}
+/* message reçu */
+.div_message_recu{
+    margin-left: 10px;
+}
+.div_message_recu_photo_profil{
+    display: flex;
+    justify-content: flex-start;
+}
+.contenu_message_recu_plus_heure{
+    /* border: 1px solid hsl(235, 51%, 21%) ; */
+    background: hsl(240, 100%, 50%,0.1);
+    background: hsl(210, 16%, 12%);
+    color: hsl(0, 3%, 85%);
+}
+/* l'heure des messages */
+.heure_message{
+    align-self: flex-end;
+    font-size: 0.8rem;
+    /* color: gray; */
+    color: rgb(190, 189, 189);
+}
+/* ------------------------------ */
+/* ------------------------------- */
+/* le formulaire pour envoyer les messages dans une conversation */
+.form_pour_envoyer_message{
+    /* border: 1px solid red; */
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    justify-content: space-evenly;
+    height: 98%;
+}
+.form_envoyer_message_btn_plus_emoji{
+    border: 1px solid hsl(235, 51%, 21%);
+    border-radius: 10px;
+    /* background: hsl(213, 20%, 11%) !important; */
+    width: 85%;
+    height: 70%;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    
+}
+.form_btn_plus_pour_envoyer_fichier{
+    border: 1px solid red;
+    border: 0;
+    width: 15%;
+    height: 100%;
+    font-size: 2rem;
+    background: hsl(213, 20%, 11%) !important;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.form_champ_saisi_envoyer_message{
+    /* border: 1px solid blue; */
+    border: 0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background: hsl(213, 20%, 11%) !important;
+    width: 85%;
+    height: 95%;
+    margin: 0;
+    color: hsl(180, 31%, 78%);
+}
+.form_champ_saisi_envoyer_message:focus{
+    outline: 0;
+    border: 1px solid gray;
+}
+.form_btn_emoji{
+    /* border: 1px solid red; */
+    border: 0;
+    background: hsl(213, 20%, 11%) !important;
+    width: 15%;
+    height: 100%;
+    margin: 0;
+    font-size: 2rem;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+.form_btn_envoyer_le_message{
+    /* border: 1px solid yellow; */
+    border: 0;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    background: hsl(217, 72%, 58%) !important;
+    color: white;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    transform: rotate(-70deg);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+
+
+/* @media (min-width:1400px) {
+    .section_des_messages{
+        padding: 10px 100px;
+    }
+} */

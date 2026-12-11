@@ -1,0 +1,23 @@
+{% load static %}
+{% for abonne in mes_abonnements %}
+    <div class="div_mon_abonne">
+        <a href="{% url 'profil:profil' abonne.abonne.id %}" class="lien_mon_abonne">
+            {% if abonne.abonne.photo_profil %}
+            <img src="{{abonne.abonne.photo_profil.url}}" alt="" width="70px">
+            {% else %}
+            <img src="{% static 'image/vibe.png' %}" alt="" width="70px">
+            {% endif %}
+            <div>
+                <h3>{{abonne.abonne.nom_affichage}}</h3>
+                <!-- <p>{{abonne.abonne.nbr_abonnes}} abonnés . {{profil.nbr_abonnement}} abonnements</p> -->
+            </div>
+
+        </a>
+        <button class="btn_unfolow" data-id="{{abonne.abonne.id}}">
+            Se désabonner
+        </button>
+    </div>
+{% empty %}
+    <p>Cet utilisateur n'a aucun abonné</p>
+
+{% endfor %}

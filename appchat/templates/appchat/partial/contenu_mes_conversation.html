@@ -1,0 +1,51 @@
+{% load static %}
+{% csrf_token %}
+
+{% for conversation in information_conversation %}
+<div class="conversation" data-id="{{conversation.id}}" data-epingler="{{conversation.est_epingler}}">
+    <a href="{% url 'appchat:detail_conversation' conversation.id %}" class="lien_conversation" >
+        {% if conversation.autre_profil.photo_profil %}
+            <img src="{{conversation.autre_profil.photo_profil.url}}" alt="photo de profil" width="100px">
+        {% else %}
+            <img src="{% static 'image/vibe.png' %}" alt="" width="100px">
+        {% endif %}
+        <div class="conversation_nom_dernier_message">
+            <h3 class="nom_conversation">
+                {% if conversation.est_epingler %}
+                    {{conversation.autre_profil.nom_affichage}}  📌
+                {% else %}
+                    {{conversation.autre_profil.nom_affichage}} 
+                {% endif %}
+            </h3>
+            <p class="dernier_conversation_message"> 
+                {% if conversation.dernier_message.profil == profil_connecte %}
+                    vous : {{conversation.dernier_message.texte_message}}
+                {% else %}
+                    {{conversation.dernier_message.texte_message}}
+                {% endif %}   
+            </p>
+        </div>
+        <div class="conversation_heure_nb_non_lu">
+            <span class="heure_dernier_message"> {{conversation.dernier_message.date_heure | date:"H:i"}} </span>
+            <span class="nb_message_non_lu">
+                {% if conversation.nbr_message_non_lu > 0 %}
+                    {{conversation.nbr_message_non_lu}}
+                {% else %}
+                    0
+                {% endif %}
+            </span>
+        </div>
+    </a>
+    <a href="{% url 'profil:profil' conversation.autre_profil.id %}" class="conversation_btn_voir_le_profil" style="display: none;" data-id="{{conversation.id}}"></a>
+</div>
+{% endfor %}
+<div class="menu_mes_conversations" style="display: none;">
+    <a href="" class="menu_mes_conversations_btn_voir_profil">Voir le profil</a>
+    <a href="{% url 'appchat:mes_conversations' %}" class="btn_epingler_conversation">Epingler</a>
+    <a href="" class="btn_supprimer_conversation">Supprimer la conversation</a>
+</div>
+<div class="div_conversation_btn_oui_supprimer_ou_non" style="display: none;">
+    <p class="conversation_message_conversation">Etes-vous sûr de bien vouloir supprimer la conversation :</p>
+    <a href="#" class="conversation_btn_oui_supprimer">Oui, supprimer</a>
+    <a href="" class="conversation_btn_non_supprimer">Non</a>
+</div>

@@ -1,0 +1,10 @@
+
+    <form method="post" action="{% url 'appchat:envoyer_message' conversation.id %}" class="form_pour_envoyer_message" >
+        {% csrf_token %}
+        <div class="form_envoyer_message_btn_plus_emoji">
+            <button type="button" class="form_btn_plus_pour_envoyer_fichier">➕</button>
+            <input type="text" placeholder="Ecrire un message..." class="form_champ_saisi_envoyer_message" name="texte_message">
+            <!-- <button type="button" class="form_btn_emoji">😌</button> -->
+        </div>
+        <button type="submit" class="form_btn_envoyer_le_message"> ➡️ </button>
+    </form>

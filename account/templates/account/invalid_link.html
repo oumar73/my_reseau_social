@@ -1,0 +1,7 @@
+{% extends 'account/auth_base.html' %}
+{% block title %}Lien invalide | Vibes{% endblock %}
+{% block content %}
+<h1>Lien invalide ou expiré</h1>
+<p>Ce lien n’est plus valide. Demandez un nouvel e-mail ou recommencez la procédure depuis la page de connexion.</p>
+<a class="auth_link_button" href="{% url 'account' %}">Retour à la connexion</a>
+{% endblock %}

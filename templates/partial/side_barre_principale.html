@@ -1,0 +1,54 @@
+{% load static %}
+
+            <div class="tete_side_barre_principale">
+                <span>👪</span>
+                <span>Vibes</span>
+            </div>
+            <!-- <hr> -->
+            <div class="corp_side_barre_principale">
+                <a href="{% url 'profil:mon_profil'%}" 
+                class="corp_side_barre_principale_a_profil
+                {% if 'profil' in request.path and request.path != '/profil/ajout_utilisateur/' %}
+                    actif_side_principale
+                {% endif %}"
+                >
+                    {% if profil_connecte.photo_profil %}
+                        <img src="{{profil_connecte.photo_profil.url}}" alt="ma photo de profil" width="40px" >
+                    {% else %}
+                        <img src="{% static 'image/vibe.png' %}" alt="">
+                    {% endif %}
+                    <div class="corp_side_barre_principale_a_profil_nom_voir_mon_profil">
+                        <span>{{profil_connecte.nom_affichage}}</span>
+                        <span class="span_voir_mon_profil">Voir mon profil</span>
+                    </div>
+                </a>
+                <a href="{% url 'publication:publication' %}" class="{% if request.path == '/publication/' %}actif_side_principale{% endif %}">
+                    <!-- <p style="color: red;">Debug: {{request.path}}</p> -->
+                    <span class="span_icone">🏠</span>
+                    <span >Accueil</span>
+                </a>
+                <a href="{% url 'profil:ajout_amis' %}" class="{% if request.path == '/profil/ajout_utilisateur/' %}actif_side_principale{% endif %}">
+                    <span class="span_icone">🔍</span>
+                    <span>Explorer d'autres profils</span>
+                </a>
+                <a href="">
+                    <span class="span_icone">🔔</span>
+                    <span>Notification</span>
+                </a>
+                <a href="{% url 'appchat:mes_conversations' %}" class="{% if request.path == '/messagerie/' %}actif_side_principale{% endif %}">
+                    <span class="span_icone">💬</span>
+                    <span>Message</span>
+                </a>
+                <a href="{% url 'password_change' %}">Changer mon mots de pass</a>
+            </div>
+            <div class="pied_side_barre_principale">
+                <a href=""> 
+                    <span>➕</span>
+                    <span> Parametre</span>
+                </a>
+                <form action="{% url 'deconnexion' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit"> Déconnexion </button>
+                </form>
+                
+            </div>

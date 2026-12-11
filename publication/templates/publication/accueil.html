@@ -1,0 +1,17 @@
+{% extends 'base.html '%}
+{% load static%}
+
+{% block fichier_css %} 
+    <link rel="stylesheet" href="{% static 'publication/css/accueil.css'%}"> 
+{% endblock %}
+
+    
+
+
+{% block content %}
+    
+    {% include 'publication/partial/contenu_accueil.html' %}
+       
+
+    
+{% endblock %}

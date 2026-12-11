@@ -1,0 +1,13 @@
+{% extends 'base.html '%}
+{% load static%}
+
+{% block fichier_css %} 
+    <link rel="stylesheet" href="{% static 'profil/css/rechercher_profil.css' %}">
+{% endblock %}
+<!-- contenue de la page de rechercher -->
+{% block content %}
+    <div class="page_recherche_profil">
+        {% include 'profil/partial/contenu_input_rechercher.html' %}
+        {% include 'profil/partial/contenu_page_rechercher_profil.html'%}
+    </div>
+{% endblock %}

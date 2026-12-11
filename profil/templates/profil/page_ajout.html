@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load static%}
+<!-- le block des fichiers css -->
+{% block fichier_css %}
+    <link rel="stylesheet" href="{% static 'profil/css/page_ajout.css' %}">
+{% endblock %}
+<!-- le block changeant -->
+{% block content %}
+    {% include 'profil/partial/contenu_page_ajout.html'%}
+{% endblock %}
+    
+<!-- le des fichiers js -->
+{% block fichier_js %} 
+         <script src="{% static 'profil/js/profil.js'%}"></script>
+{% endblock %}

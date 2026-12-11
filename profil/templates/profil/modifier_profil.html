@@ -1,0 +1,20 @@
+{% extends 'base.html '%}
+{% load static%}
+
+{% block fichier_css %} 
+    
+    <link rel="stylesheet" href="{%  static 'css/style.css' %}">
+    
+{% endblock %}
+
+
+
+
+{% block content %}
+   
+    {% include 'profil/partial/contenu_modifier_profil.html'%}
+
+{% endblock %}
+{% block fichier_js %} 
+    <script src="{% static 'profil/js/modifier_profil.js' %}"></script>
+{% endblock %}

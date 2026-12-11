@@ -1,0 +1,32 @@
+
+
+    <section class="en_tete_page_des_message">
+        <div class="en_tete_page_des_message_gauche">
+            <a href="{% url 'appchat:mes_conversations'%}" class="btn_retoure_page_conversation">←</a>
+            <div class="en_tete_page_des_message_img_nom_etat">
+                <a href="{% url 'profil:profil' autre_profil.id %}" class="en_tete_page_des_message_img_lien_profil">
+                    {% if autre_profil.photo_profil %}
+                        <img src="{{ autre_profil.photo_profil.url }}" alt="phtot_profil" width="40px" height="40px">
+                    {% else %}
+                        <img src="../../../../static/image/vibe.png" alt="phtot_profil" width="40px" height="40px">
+                    {% endif %}
+                </a>
+                <div class="en_tete_page_des_message_nom_etat">
+                    <h3> {{autre_profil.nom_affichage}} </h3>
+                    <p class="en_tete_page_des_message_etat">
+                        <span>  </span>
+                        en ligne
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="en_tete_page_des_message_droite">
+            <button class="en_tete_page_des_message_droite_btn_appel_audio">📞</button>
+            <button class="en_tete_page_des_message_droite_btn_appel_video">🎥</button>
+            <button class="en_tete_page_des_message_droite_btn_trois_points">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </section>

@@ -1,0 +1,23 @@
+
+<section class="section_ajout_amis">
+{% for profil_non_suivi in profil_non_suivis %}
+    <div class="profil_ajout">
+        <a href="{% url 'profil:profil' profil_non_suivi.profil.id %}">
+            {% if profil_non_suivi.profil.photo_profil %}
+                <img src="{{profil_non_suivi.profil.photo_profil.url}}" alt="photo de profil" width="100px">
+            {% else %}
+                <img src="/static/image/vibe.png" alt="" width="100px">
+            {% endif %}
+            <div class="profil_ajout_h3_p">
+                <h3>{{profil_non_suivi.profil.nom_affichage}}</h3>
+                <p>
+                    <span>{{profil_non_suivi.nb_abonner}} Abonnés</span>
+                        .
+                    <span>{{profil_non_suivi.nb_abonnement}} Abonnements</span>
+                </p>
+            </div>
+        </a>
+        <a href="" class="btn_s_abonner_profil_ajout btn_abonnement" data-id="{{profil_non_suivi.profil.id}}">S'abonner</a>
+    </div>
+{% endfor %}
+</section>

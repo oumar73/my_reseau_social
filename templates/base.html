@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- le css de ls page principale (base.html) -->
+    <link rel="stylesheet" href="{%  static 'css/style.css' %}">
+    <!-- le style du template profil.html de l'application profil -->
+    <link rel="stylesheet" href="{% static 'profil/css/style.css' %}">
+      <!-- le style de la carte publication  -->
+    <link rel="stylesheet" href="{% static 'publication/css/carte_publication.css'%}">
+    <!-- fichier css pour qui listes les conversations des utilisateurs -->
+    <link rel="stylesheet" href="{% static 'appchat/css/conversation.css'%}">
+    {% block fichier_css %} {% endblock %}
+</head>
+<body>
+    {% csrf_token %}
+    
+
+    <main>
+        <!-- la section side bare principale -->
+        <section class="side_barre_principale">
+            {% include 'partial/side_barre_principale.html' %}
+        </section>
+        <!-- la section contenu html qui change  -->
+        <section class="page_droite_echange_principale">
+            <header class="tete_principale">
+                {% include 'partial/contenu_tete_principale.html' %}
+            </header> 
+            <div class="contenu_html">
+                {% block content %}
+
+                {% endblock %}
+            </div>
+             <footer class="navebarre">
+                {% include 'partial/navebarre.html'%}
+            </footer>
+            
+        </section>
+       
+    </main>
+
+    <script src="{% static 'js/responsive_design.js' %}"></script>
+    <script src="{% static 'appchat/js/gerer_conversation.js'%}"></script>
+    <script src="{% static 'profil/js/profil.js'%}"></script>
+    {% block fichier_js %} 
+         
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% load static %}
+
+<button class="btn_responsive">&#9776</button>
+<a href="{% url 'profil:rechercher_profil' %}" class="gauche_tete_principale">🔍Rechercher...</a>
+<h3 class="title_app">Vibes</h3>
+<div class="droite_tete_principale">
+    <a href="">🔔</a>
+    <a href="{% url 'profil:mon_profil'%}">
+        {% if profil_connecte.photo_profil %}
+            <img src="{{profil_connecte.photo_profil.url}}" alt="ma photo de profil" width="40px" >
+        {% else %}
+            <img src="{% static 'image/vibe.png' %}" alt="">
+        {% endif %}
+        </a>
+</div>

@@ -1,0 +1,26 @@
+.auth_form--inscription > p {
+    margin: 0 0 1rem;
+}
+
+.auth_form--inscription .helptext {
+    display: block;
+    margin-top: .45rem;
+    color: var(--auth-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.auth_switch {
+    margin-top: 1.5rem;
+    font-size: .9rem;
+}
+
+.auth_switch a {
+    color: var(--auth-cyan);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth_switch a:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,268 @@
+/*
+    Lignes 1-165 : styles communs aux templates d'authentification account,
+    notamment auth_base.html, email_verification_sent.html, email_verified.html,
+    invalid_link.html et les templates password_reset_*.html.
+*/
+
+:root {
+    --auth-bg: hsl(229, 85%, 5%);
+    --auth-panel: hsl(230, 71%, 8%);
+    --auth-panel-soft: hsl(230, 72%, 11%);
+    --auth-border: hsl(234, 52%, 21%);
+    --auth-border-bright: hsl(218, 47%, 35%);
+    --auth-text: hsl(0, 3%, 85%);
+    --auth-muted: hsl(0, 0%, 64%);
+    --auth-blue: hsl(221, 83%, 53%);
+    --auth-cyan: hsl(197, 96%, 64%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Ces règles ne concernent que les pages autonomes basées sur auth_base.html. */
+body:has(.auth_page) {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.25rem;
+    background: var(--auth-bg);
+    color: var(--auth-text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.auth_page {
+    width: min(100%, 34rem);
+    margin: auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--auth-border-bright);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(25, 29, 76, .82), rgba(10, 12, 35, .96));
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .35);
+    text-align: center;
+}
+
+.auth_brand {
+    margin: 0 0 1.5rem;
+    color: var(--auth-cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.auth_page h1 {
+    margin: 0;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.auth_page p {
+    color: var(--auth-muted);
+    line-height: 1.65;
+}
+
+.auth_form {
+    margin-top: 1.75rem;
+    text-align: left;
+}
+
+.auth_form label {
+    display: block;
+    margin: 1rem 0 .45rem;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.auth_form input {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid var(--auth-border-bright);
+    border-radius: .55rem;
+    outline: none;
+    background: rgba(7, 9, 27, .72);
+    color: white;
+    font: inherit;
+}
+
+.auth_form input:focus {
+    border-color: var(--auth-cyan);
+    box-shadow: 0 0 0 .2rem rgba(101, 211, 246, .12);
+}
+
+.auth_form button,
+.auth_link_button {
+    display: inline-block;
+    width: 100%;
+    margin-top: 1.35rem;
+    padding: .9rem 1rem;
+    border: 0;
+    border-radius: .55rem;
+    background: var(--auth-blue);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth_errors,
+.errorlist {
+    margin: .5rem 0;
+    padding: 0;
+    color: #ff9d9d;
+    list-style: none;
+}
+
+.auth_back {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--auth-cyan);
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+@media (max-width: 480px) {
+    body:has(.auth_page) {
+        padding: .75rem;
+    }
+
+    .auth_page {
+        padding: 1.5rem 1.1rem;
+    }
+}
+
+/*
+   Lignes suivantes : styles réservés à
+   account/templates/account/password_change_form.html.
+   Le template contient uniquement un formulaire Django simple ; les sélecteurs
+   utilisent donc .contenu_html pour ne pas exiger de nouvelles classes HTML.
+*/
+
+.contenu_html>form {
+    width: min(100% - 2rem, 38rem);
+    margin: clamp(1.5rem, 5vw, 4rem) auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--auth-border-bright);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(25, 29, 76, .88), rgba(10, 12, 35, .96));
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .3);
+    color: var(--auth-text);
+}
+
+.contenu_html>form p {
+    margin: 0 0 1rem;
+}
+
+.contenu_html>form label {
+    display: block;
+    margin-bottom: .45rem;
+    color: var(--auth-text);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.contenu_html>form input[type='password'] {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: 1px solid var(--auth-border-bright);
+    border-radius: .55rem;
+    outline: none;
+    background: rgba(7, 9, 27, .72);
+    color: white;
+    font: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.contenu_html>form input[type='password']:focus {
+    border-color: var(--auth-cyan);
+    box-shadow: 0 0 0 .2rem rgba(101, 211, 246, .12);
+}
+
+.contenu_html>form .helptext {
+    display: block;
+    margin-top: .45rem;
+    color: var(--auth-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.contenu_html>form .errorlist {
+    margin: .4rem 0 .6rem;
+}
+
+.contenu_html>form input[type='submit'] {
+    width: 100%;
+    margin-top: .75rem;
+    padding: .9rem 1rem;
+    border: 0;
+    border-radius: .55rem;
+    background: var(--auth-blue);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    transition: filter .2s ease, transform .2s ease;
+}
+
+.contenu_html>form input[type='submit']:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.password_change_page {
+    width: min(100%, 42rem);
+    margin: 2rem auto;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 1px solid var(--auth-border-bright);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, rgba(25, 29, 76, .88), rgba(10, 12, 35, .96));
+    box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .3);
+}
+
+.password_change_intro {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--auth-border);
+}
+
+.password_change_intro .auth_brand {
+    margin-bottom: 1rem;
+}
+
+.password_change_intro h1 {
+    margin: 0;
+    color: white;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.password_change_intro p:last-child {
+    max-width: 32rem;
+    margin: .8rem 0 0;
+}
+
+.password_change_form {
+    margin-top: 1.5rem;
+}
+
+.password_field+.password_field {
+    margin-top: 1rem;
+}
+
+.password_field small {
+    display: block;
+    margin-top: .45rem;
+    color: var(--auth-muted);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+
+.password_change_form button {
+    margin-top: 1.75rem;
+}

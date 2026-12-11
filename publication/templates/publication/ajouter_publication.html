@@ -1,0 +1,26 @@
+{% extends 'base.html '%}
+{% load static%}
+
+<!-- {% block fichier_css %} <link rel="stylesheet" href="{% static 'publication/css/ajouter_publication.css' %}"> {% endblock %} -->
+
+
+
+
+{% block content %}
+   
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 class="titre_texte">{{form_publication.texte.label}} : </h3>
+        {{form_publication.texte}}
+        <h3 class="titre_image">{{form_publication.image.label}} :</h3>
+        <div class="div_appercu_image_choisi">
+            {{form_publication.image}}
+            <img src="" alt="image choisie" class="image_choisi">
+            <h3 class="choisissez_image">Choisissez une image</h3>
+        </div>
+        <button type="submit" class="btn_publier">Publier</button>
+    </form>
+
+    
+{% endblock %}
+{% block fichier_js %} <script src="{% static 'publication/js/ajouter_publication.js'%}"></script> {% endblock %}

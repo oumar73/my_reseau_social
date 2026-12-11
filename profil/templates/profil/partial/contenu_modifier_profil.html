@@ -1,0 +1,27 @@
+
+{% load static %}
+<form method="post" action="{% url 'profil:modifer_mon_profil' %}" class="form_update_profil" enctype="multipart/form-data">
+    {% csrf_token %} 
+    <div class="form_update_profil_photo_profil">
+        {% if profil.photo_profil %}
+            <img src="{{profil.photo_profil.url}}" alt="Photo de profil de {{profil.nom_affichage}}">
+        {% else %}
+            <img src="{% static 'image/vibe.png' %}" alt="Photo de profil par défaut">
+        {% endif %}
+        {{ formulaire_modifier_profil.photo_profil }}
+        <label
+            class="form_update_profil_photo_label"
+            for="{{ formulaire_modifier_profil.photo_profil.id_for_label }}"
+        >📷 Choisir une photo</label>
+    </div>
+    {{ formulaire_modifier_profil.photo_profil.errors }}
+    <h3> {{formulaire_modifier_profil.nom_affichage.label}} </h3>
+    {{formulaire_modifier_profil.nom_affichage}}
+    <h3> {{formulaire_modifier_profil.date_de_naissance.label}} </h3>
+    {{formulaire_modifier_profil.date_de_naissance}}
+    <h3> {{formulaire_modifier_profil.ville.label}} </h3>
+    {{formulaire_modifier_profil.ville}}
+    <h3> {{formulaire_modifier_profil.biographie.label}} </h3>
+    {{formulaire_modifier_profil.biographie}}
+    <button type="submit">Enregistrer</button>
+</form>

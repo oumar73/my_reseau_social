@@ -1,0 +1,24 @@
+
+{% load static %}
+<!-- <p style="color: red;">Debug: [{{request.path}}]</p> -->
+<nav class="nave_barre_principale">
+    <a href="{% url 'publication:publication' %}" class="{% if request.path == '/publication/' %}actif_navebarre{% endif %}">
+        <span>🏠</span>
+        <span>Accueil</span>
+    </a>
+    <a href="{% url 'profil:ajout_amis' %}" class="{% if request.path == '/profil/ajout_utilisateur/' %}actif_navebarre{% endif %}">
+        <span>🙍🏽‍♂️</span>
+        <span>Ajouter</span>
+    </a>
+    <a href="{% url 'appchat:mes_conversations' %}" class="{% if request.path == '/messagerie/' %}actif_navebarre{% endif %}">
+        <span>💬</span>
+        <span>Message</span>
+    </a>
+    <a href="{% url 'profil:mon_profil'%}" class="{% if 'profil' in request.path and request.path != '/profil/ajout_utilisateur/' %}actif_navebarre{% endif %}">
+        {% if profil_connecte.photo_profil %}
+            <img src="{{profil_connecte.photo_profil.url}}" alt="" width="20px">
+        {% else %}
+            <img src="{% static 'image/vibe.png' %}" alt="">
+        {% endif %}
+    </a>
+</nav>

@@ -1,0 +1,20 @@
+{% extends 'base.html '%}
+{% load static%}
+
+{% block fichier_css %} 
+    
+        <link rel="stylesheet" href="{% static 'profil/css/liste_mes_abonnes.css' %}">
+    
+{% endblock %}
+
+
+
+
+{% block content %}
+   
+    {% include 'profil/partial/contenu_mes_abonnements.html'%}
+
+{% endblock %}
+{% block fichier_js %} 
+    
+{% endblock %}

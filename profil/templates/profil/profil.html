@@ -1,0 +1,20 @@
+{% extends 'base.html '%}
+{% load static%}
+
+{% block fichier_css %} 
+    
+    <link rel="stylesheet" href="{%  static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'publication/css/carte_publication.css' %}">
+{% endblock %}
+
+
+
+
+{% block content %}
+   
+    {% include 'profil/partial/contenu_profil.html'%}
+
+{% endblock %}
+{% block fichier_js %} 
+     
+{% endblock %}

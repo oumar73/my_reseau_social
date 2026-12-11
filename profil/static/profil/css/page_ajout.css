@@ -1,0 +1,64 @@
+.section_ajout_amis{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 10px;
+}
+section .profil_ajout{
+    border: 1px solid hsl(235, 51%, 21%);
+    background: hsl(230, 71%, 8%);
+    padding: 5px;
+    width: 90%;
+    border-radius: 10px;
+    margin: auto;
+}
+section .profil_ajout a{
+    /* border: 1px solid blue; */
+    text-decoration: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    /* padding: 5px; */
+    margin: auto;
+}
+section .profil_ajout a img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+.profil_ajout_h3_p{
+    /* border: 1px solid red; */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: space-evenly;
+}
+section .profil_ajout a h3{
+    margin: 0;
+    /* margin-bottom: 15px; */
+    color: hsl(0, 3%, 85%);
+    color: #F8FAFC;
+}
+section .profil_ajout a p{
+    /* border: 1px solid red; */
+    color: hsl(222, 53%, 28%);
+    color: #B0B7C3;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+}
+section .profil_ajout .btn_s_abonner_profil_ajout{
+    border: 0;
+    height: 40px;
+    width: 100%;
+    background: #2563EB;
+    color: #FFFFFF;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    /* cursor: pointer; */
+}

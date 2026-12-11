@@ -1,0 +1,28 @@
+{% extends 'account/auth_base.html' %}
+{% load static %}
+
+{% block title %}Connexion | Vibes{% endblock %}
+
+{% block page_css %}
+    <link rel="stylesheet" href="{% static 'account/css/connexion.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>Connexion</h1>
+    <p>Ravi de vous revoir. Connectez-vous à votre compte Vibes.</p>
+
+    <form method="post" class="auth_form auth_form--connexion">
+        {% csrf_token %}
+        {% if next_url %}
+            <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+        {{ form_connection.as_p }}
+        <button type="submit">Se connecter</button>
+    </form>
+
+    <a class="auth_back" href="{% url 'password_forget' %}">Mot de passe oublié ?</a>
+    <p class="auth_switch">
+        Vous n'avez pas encore de compte ?
+        <a href="{% url 'inscription' %}">Créer un compte</a>
+    </p>
+{% endblock %}

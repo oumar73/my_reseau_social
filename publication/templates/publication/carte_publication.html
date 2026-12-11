@@ -1,0 +1,41 @@
+
+
+
+    <div class="ma_publication">
+        <div class="entete_ma_publication">
+            <div class="gauche_entete_ma_publication">
+                {% if publication.profil.photo_profil %}
+                    <a href="{% url 'profil:profil' publication.profil.id %}">
+                        <img src="{{publication.profil.photo_profil.url}}" alt="ma photo de profil" >
+                    </a>
+                {% else %}
+                    <a href="{% url 'profil:profil' publication.profil.id %}"> <img src="../../../static/image/vibe.png" alt="photo par defaut"> </a>
+                {% endif %}
+                <h3 class="mon_nom_publication"> {{publication.profil.nom_affichage}} </h3>
+            </div>
+            <button class="btn_trois_ma_publication">ooo</button>
+        </div>
+                    <!-- codition s'il existe un texte pour la publication -->
+        {% if publication.texte %}
+            <p class="texte_ma_publication">
+                {{publication.texte}}
+            </p>
+        {% endif %}
+                    <!-- condition s'il existe une image pour la publication  -->
+        {% if publication.image %}
+            <img src="{{ publication.image.url }}" alt="image de ma publication" width="200px" class="image_ma_publication">
+        {% endif %}
+        <hr>
+                    <!-- les commentaires, les likes et les partages -->
+        <table class="like_commentaire_partage">
+            <th class="nb_mes_like">1000</th>
+            <th class="nb_mes_commentaires">1000</th>
+            <th class="nb_mes_parates">1000</th>
+            <tr class="">
+                <td class="mon_icone_like"> ♥️ </td>
+                <td class="mon_icone_commentaire"> 💬  </td>
+                <td class="mon_icone_partage"> ➡️</td>
+            </tr>
+        </table>
+        <hr>
+    </div>

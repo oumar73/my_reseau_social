@@ -1,0 +1,8 @@
+{% extends 'account/auth_base.html' %}
+{% block title %}Vérifiez votre e-mail | Vibes{% endblock %}
+{% block content %}
+<h1>Vérifiez votre adresse e-mail</h1>
+<p>Un lien de vérification vient d’être envoyé à votre adresse. Consultez votre boîte de réception pour activer votre
+    compte Vibes.</p>
+<a class="auth_link_button" href="{% url 'account' %}">Retour à la connexion</a>
+{% endblock %}

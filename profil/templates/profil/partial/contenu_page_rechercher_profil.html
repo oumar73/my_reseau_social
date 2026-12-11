@@ -1,0 +1,35 @@
+
+<section class="containeur_elements_chercher">
+   
+    {% if not mots_saisis %}
+        <p class="titre_selon_etat_de_recherche">Entrez un nom pour chercher des profils </p>
+    {% elif profils_trouves %}
+        <p class="titre_selon_etat_de_recherche">nombre de profil trouvé {{nbr_profils_trouves}}</p>
+        {% for profil in profils_trouves %}
+            <div class="div_profil_trouver">
+                <a href="{% url 'profil:profil' profil.id %}" class="lien_profil_trouve">
+                    {% if profil.photo_profil %}
+                        <img src="{{profil.photo_profil.url}}" alt="" width="70px">
+                    {% else %}
+                        <img src="../../../../static/image/vibe.png" alt="" width="70px">
+                    {% endif %}
+                    <div>
+                        <h3>{{profil.nom_affichage}}</h3>
+                        <p>{{profil.nbr_abonnes}} abonnés . {{profil.nbr_abonnement}} abonnements</p>
+                    </div>
+
+                </a>
+                <button class="btn_abonnement" data-id="{{profil.id}}">
+                    {% if not profil.est_abonne %}
+                        S'abonner 
+                    {% else %}
+                     se désabonner 
+                    {% endif %}
+                </button>
+            </div>
+
+        {% endfor %}
+    {% else %}
+        <p class="titre_selon_etat_de_recherche">aucun profil trouve pour {{mots_saisis}}</p>
+    {% endif %}
+</section>

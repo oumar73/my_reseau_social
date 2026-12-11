@@ -1,0 +1,27 @@
+
+
+        {% if message.profil == mon_profil %}
+                <div class="div_message_envoyer div_message">
+                    <div class="div_message_envoyer_photo_profil photo_profil_message">
+                        <img src="{{ mon_profil.photo_profil.url }}" alt="photo de pril" width="40px">
+                    </div>
+                    <div class="contenu_message_plus_heure contenu_message_envoyer_plus_heure">
+                        <p class="contenu_message_envoyer contenu_message">
+                            {{message.texte_message}}
+                        </p>
+                        <span class="heure_message">{{message.date_heure|date:"H:i"}}</span>
+                    </div>
+                </div>
+            {% else %}
+                <div class="div_message_recu div_message">
+                    <div class="div_message_recu_photo_profil photo_profil_message">
+                        <img src="{{autre_profil.photo_profil.url}}" alt="lol" width="40px">
+                    </div>
+                    <div class="contenu_message_plus_heure contenu_message_recu_plus_heure">
+                        <p class="contenu_message_recu">
+                            {{message.texte_message}}
+                        </p>
+                        <span class="heure_message">{{message.date_heure|date:"H:i"}}</span>
+                    </div>
+                </div>
+            {% endif %}

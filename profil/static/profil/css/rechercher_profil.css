@@ -1,0 +1,131 @@
+.page_recherche_profil {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1rem;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.div_input_rechercher_profil {
+    width: 100%;
+}
+
+.input_rechercher_profil {
+    width: 100%;
+    min-height: 3rem;
+    padding: .75rem 1rem;
+    border: 1px solid hsl(235, 51%, 21%);
+    border-radius: .75rem;
+    outline: none;
+    background: hsl(234, 38%, 12%);
+    color: hsl(0, 3%, 90%);
+    font: inherit;
+}
+
+.input_rechercher_profil::placeholder {
+    color: hsl(0, 0%, 62%);
+}
+
+.input_rechercher_profil:focus {
+    border-color: hsl(197, 96%, 64%);
+    box-shadow: 0 0 0 .2rem hsla(197, 96%, 64%, .12);
+}
+
+.containeur_elements_chercher {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    gap: .75rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(235, 51%, 30%) transparent;
+}
+
+.titre_selon_etat_de_recherche {
+    display: flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: .75rem 1rem;
+    border: 1px solid hsl(235, 51%, 21%);
+    border-radius: .75rem;
+    background: hsl(230, 71%, 8%);
+    color: hsl(0, 0%, 77%);
+    text-align: center;
+}
+
+.div_profil_trouver {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem;
+    padding: .75rem;
+    border: 1px solid hsl(235, 51%, 21%);
+    border-radius: .75rem;
+    background: hsl(230, 71%, 8%);
+}
+
+.lien_profil_trouve {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: .75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.lien_profil_trouve img {
+    width: 4rem;
+    height: 4rem;
+    flex: 0 0 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.lien_profil_trouve div {
+    min-width: 0;
+}
+
+.lien_profil_trouve h3,
+.lien_profil_trouve p {
+    overflow: hidden;
+    margin: 0;
+    text-overflow: ellipsis;
+}
+
+.lien_profil_trouve h3 {
+    color: hsl(0, 3%, 90%);
+}
+
+.lien_profil_trouve p {
+    margin-top: .35rem;
+    color: hsl(0, 0%, 68%);
+    font-size: .9rem;
+}
+
+.div_profil_trouver button {
+    min-height: 2.5rem;
+    padding: .5rem 1rem;
+    border: 0;
+    border-radius: .6rem;
+    background: hsl(221, 83%, 53%);
+    color: white;
+    cursor: pointer;
+    font: inherit;
+}
+
+.div_profil_trouver button:hover {
+    background: hsl(221, 83%, 60%);
+}
+
+@media (max-width: 520px) {
+    .div_profil_trouver {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .div_profil_trouver button {
+        width: 100%;
+    }
+}

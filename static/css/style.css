@@ -1,0 +1,292 @@
+
+body{
+    /* background: url(../image/vibe.png) center/cover; */
+    background: hsl(229, 85%, 5%);
+    height: 100vh;
+    color: white;
+    margin: 0;
+    /* overflow-y: hidden !important; */
+    /* padding: 0 300px; */
+}
+main{
+    backdrop-filter: blur(2000px);
+    display: grid;
+    grid-template-columns: 40% 60%;
+    height: 100vh;
+    /* border: 1px solid blue; */
+}
+/* le side principale  */
+/* ------------------- */
+.side_barre_principale{
+    /* border: 1px solid rgb(0, 255, 51); */
+    border-right: 1px solid hsl(218, 47%, 35%) ;
+    display: grid;
+    grid-template-rows: 10% 70% 20%;
+    background: hsl(229, 82%, 6%);
+   
+    /* padding: 10px; */
+    
+
+}
+.tete_side_barre_principale{
+    /* border: 1px solid red; */
+    /* height: 80px; */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Brush Script MT", "Lucida Handwriting","Apple Chancery", cursive;
+    font-size: 2.3rem;
+    padding-left: 15px;
+    margin: 0;
+}
+.corp_side_barre_principale{
+    /* border: 1px solid red; */
+    display: flex;
+    flex-direction: column;  
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+     /* background: radial-gradient(circle at top right,hsl(333, 57%, 55%,0.1),hsl(266, 53%, 17%,0.4) ); */
+     /* background: hsl(229, 82%, 6%); */
+}
+
+.corp_side_barre_principale a {
+    text-decoration: none;
+    height: 70px;
+    border: 1px solid hsl(234, 52%, 21%);
+    background: hsl(230, 71%, 8%);
+    /* border: 1px solid hsl(221, 51%, 39%); */
+    color: rgb(217, 215, 215);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+    width: 90%;
+    /* margin: auto; */
+    border-radius:10px ;
+    /* margin-top: 10px; */
+}
+.corp_side_barre_principale a .span_icone{
+    font-size: 1.5rem;
+}
+.corp_side_barre_principale_a_profil{
+    /* border: 1px solid yellow; */
+    display: grid;
+    grid-template-columns: 50% 50%;
+    height: 100px !important;
+}
+.corp_side_barre_principale_a_profil img{
+    /* border: 1px solid red; */
+    height: 70px;
+    width: 70px;
+    border-radius: 50%;
+}
+.span_voir_mon_profil{
+    color: hsl(221, 51%, 39%);
+}
+.corp_side_barre_principale_a_profil_nom_voir_mon_profil{
+    /* border: 1px solid red; */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.pied_side_barre_principale{
+
+    gap: 10px;
+    width: 100%;
+
+    
+}
+.pied_side_barre_principale a, .pied_side_barre_principale form{
+    height: 60px;
+    width: 90%;
+    margin: auto;
+    /* border: 1px solid blue; */
+    background: hsl(230, 71%, 8%);
+    border: 1px solid hsl(234, 52%, 21%);
+    /* border: 1px solid white; */
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 10px;
+}
+.pied_side_barre_principale form{
+    background: hsl(0, 0%, 10%) !important;
+}
+.pied_side_barre_principale form button{
+    width: 100%;
+    height: 99%;
+    background: transparent;
+    color: white;
+    /* border: 1px solid red; */
+    border: 0;
+}
+
+/* ------------------ */
+/* ---------------------- */
+/* --------------------- */
+/* ----------------------- */
+.contenu_html{
+    /* border: 1px solid blue; */
+    /* padding-top: 20px; */
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid hsl(234, 52%, 21%);
+    border-top: 1px solid hsl(234, 52%, 21%);
+}
+
+.tete_principale{
+    /* border: 1px solid red; */
+    
+    /* width: 100%; */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    height: 100%;
+    width: 95%;
+    margin: 0 auto;
+}
+.gauche_tete_principale{
+    text-decoration: none;
+    color: gray;
+}
+/* partie droite de l'application ou les pages s'echangent dynamiquement */
+.page_droite_echange_principale{
+    /* border: 1px solid yellow; */
+    display: grid;
+    height: 100vh;
+    grid-template-rows: 10% 80% 10%;
+    background: hsl(226, 88%, 6%);
+    /* padding: 10px; */
+}
+
+
+.title_app{
+    font-family: "Brush Script MT", "Lucida Handwriting","Apple Chancery", cursive;
+    font-size: 2.3rem;
+    margin: 0;
+}
+.droite_tete_principale{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    /* border: 1px solid red; */
+    height: 50px;
+    width: 100px;
+}
+.droite_tete_principale a{
+    font-size: 1.1rem;
+}
+.droite_tete_principale img{
+    height: 50px;
+    width:50px;
+    border-radius: 50%;
+}
+
+
+
+/* le nave barre principale */
+.nave_barre_principale{
+    display: grid;
+    height: 100%;
+    grid-template-columns: 25% 25% 25% 25%;
+}
+.nave_barre_principale a{
+    text-decoration: none;
+    /* border: 1px solid rgb(30, 30, 30); */
+    border-radius: 10px;
+    background: hsl(230, 72%, 11%,0.5) !important;
+    box-shadow: 0 0 1px white;
+    color: rgb(155, 152, 152);
+    height: 80%;
+    width: 90%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+.nave_barre_principale a img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+}
+.actif_side_principale{
+    background: hsl(230, 72%, 11%) !important;
+    color: blue !important;
+}
+.actif_navebarre{
+    background: hsl(230, 72%, 11%) !important;
+    border-color:hsl(235, 51%, 21%) !important ;
+    box-shadow: 0 0 3px blue !important;
+    color: blue !important;
+}
+/* reponsive designe  */
+.btn_responsive{
+    border: 1px solid hsl(235, 51%, 21%);
+    background: transparent;
+    color: white;
+    border-radius: 5px;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    display: none;
+    /* padding: 10px; */
+    /* display: flex; */
+    justify-content: center;
+    align-items: center;
+}
+@media (min-width:1200px) {
+    .tete_side_barre_principale{
+        /* border: 1px solid red; */
+        padding-left: 25px;
+    }
+}
+@media (max-width:450px) {
+    html,body{
+    overflow: hidden !important;
+    }
+    main{
+        display: flex;
+
+    }
+    main .side_barre_principale{
+        display: none;
+        /* animation:animation_side_principale 0.3s  ; */
+        width: 0;
+        transition: width 0.1s ;
+    }
+
+
+    
+    .pied_side_barre_principale a{
+        height: 55px;
+    }
+    .page_droite_echange_principale{
+        width: 100%;
+        transition: width 0.1s ;
+    }
+
+    .nave_barre_principale a{
+        font-size: 1rem;
+    }
+    .nave_barre_principale a img{
+        height: 40px;
+        width: 40px;
+    }
+    /* bouton responsive */
+    .btn_responsive{
+        display: block;
+        pointer-events: auto;
+    }
+    
+    /*  */
+}
